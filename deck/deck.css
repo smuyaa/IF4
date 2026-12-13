@@ -172,13 +172,20 @@ section {
 .ph-icons{display:flex;gap:6px;align-items:center}.ph-icons svg{fill:currentColor}
 .ph-head{height:46px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;border-bottom:1px solid #eee}
 .ph-head div{text-align:center;line-height:1.15}.ph-head b{display:block;font-size:11px;color:#888;letter-spacing:.06em;font-weight:600}.ph-head span{font-size:15px;font-weight:700}.ph-head i{width:20px}
-.ph-post{display:block;width:100%;height:auto}
+.ph-post{display:block;width:100%;height:550px;object-fit:cover;object-position:50% 0}
 .ph-next{display:flex;gap:10px;align-items:center;padding:12px 14px;border-top:1px solid #f0f0f0}
 .ph-next b{display:block;font-size:13px}.ph-next span{font-size:11px;color:#888}
 .ph-av,.ph-me{width:30px;height:30px;border-radius:50%;background:#1B2B57;color:#fff;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center}
 .ph-tabs{position:absolute;left:0;right:0;bottom:0;height:78px;background:#fff;border-top:1px solid #eee;display:flex;justify-content:space-around;align-items:flex-start;padding-top:14px;box-sizing:border-box}
 .ph-tabs svg{width:24px;height:24px;fill:#111}.ph-tabs svg[fill=none]{fill:none;stroke:#111}.ph-me{width:24px;height:24px;font-size:11px}
 .ph-home{position:absolute;left:50%;bottom:8px;width:134px;height:5px;margin-left:-67px;border-radius:3px;background:#111}
+.ph-comment{align-items:flex-start;padding:9px 14px}
+.ph-comment+.ph-comment{border-top:none;padding-top:2px}
+.ph-comment>div{flex:1}
+.ph-comment p{margin:0;font-size:13px;line-height:1.35}
+.ph-comment p b{display:inline;margin-right:4px}
+.ph-comment>div>span{display:block;font-size:11px;color:#888;margin-top:3px}
+.ph-comment svg{margin-top:4px;flex:none}
 /* post and poster slides */
 .poster-text .eyebrow{margin-bottom:28px}
 .poster-text .name{font-size:88px}
