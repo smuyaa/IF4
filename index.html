@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Effluent pitch deck</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400..700&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
-html,body{margin:0;height:100%;background:#F2EDE3;overflow:hidden}
+html,body{margin:0;height:100%;background:#F2EDE3;overflow:hidden;transition:background-color .7s ease}
 body.idle{cursor:none}
 #stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;background:#F2EDE3}
 #stage>section{position:absolute;left:0;top:0;width:1920px;height:1080px;box-sizing:border-box;display:none;background:#F2EDE3;backface-visibility:hidden}
@@ -322,7 +322,7 @@ section {
 const stage=document.getElementById('stage');
 const slides=[...stage.children];
 let cur=0, frag=0, scale=1, running=[];
-function fit(){scale=Math.max(innerWidth/1920,innerHeight/1080);stage.style.transform=`scale(${scale}) translate(-50%,-50%)`;}
+function fit(){scale=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform=`scale(${scale}) translate(-50%,-50%)`;}
 addEventListener('resize',fit);fit();
 function frags(i){return [...slides[i].querySelectorAll('.fragment')];}
 function setFrags(i,n){frags(i).forEach((f,k)=>{f.classList.toggle('visible',k<n);f.classList.toggle('current-fragment',k===n-1);});}
@@ -343,6 +343,7 @@ function show(i,dir){
     n.classList.remove('on');n.style.visibility='';}
   old.classList.remove('on');old.classList.add('old');
   n.classList.add('on');
+  document.body.style.background=getComputedStyle(n).backgroundColor;
   cur=i;frag=dir>0?0:frags(i).length;setFrags(i,frag);
   const anims=[];
   if(t==='push'){
