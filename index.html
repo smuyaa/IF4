@@ -545,13 +545,10 @@ function next(){if(busy)return;const f=frags(cur);if(frag<f.length){frag++;setFr
 function prev(){if(busy)return;if(frag>0){frag--;setFrags(cur,frag);if(slides[cur].id==='fountain1')fountainStep(frag,false);}else show(cur-1,-1);}
 function goFs(){if(!document.fullscreenElement&&document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(()=>{});}
 function toggleFs(){document.fullscreenElement?document.exitFullscreen():goFs();}
-let armed=true;
-function arm(){armed=false;
-  const go=()=>{slides[cur].getAnimations({subtree:true}).forEach(a=>{a.currentTime=0;a.play();});media(cur,true);};
-  if(document.fullscreenElement||!document.documentElement.requestFullscreen){go();return;}
-  let done=false;const once=()=>{if(done)return;done=true;setTimeout(go,120);};
-  document.addEventListener('fullscreenchange',once,{once:true});setTimeout(once,700);
-  document.documentElement.requestFullscreen().catch(once);}
+let armed=2;   // 2: photo only, next press goes full screen · 1: still photo only, next press brings the title in · 0: presenting
+function arm(){
+  if(armed===2){armed=1;if(!document.fullscreenElement&&document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(()=>{});return;}
+  armed=0;slides[cur].getAnimations({subtree:true}).forEach(a=>{a.currentTime=0;a.play();});media(cur,true);}
 addEventListener('keydown',e=>{
   if(armed&&[' ','Enter','ArrowRight','ArrowDown','PageDown','f','F'].includes(e.key)){e.preventDefault();arm();return;}
   if(['ArrowRight','ArrowDown','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();goFs();next();}
