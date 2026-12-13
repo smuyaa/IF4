@@ -257,7 +257,6 @@ section {
 </div>
 </div>
 <img id="video" src="deck/assets/product-video-v7-still.jpg" alt="Still from the Effluent product video: the unfolded carton showing the front label, side panel and back panel" style="position:absolute; left:654px; top:312px; width:1138px; height:640px; object-fit:cover">
-<svg class="deco-fade" width="104" height="104" viewBox="0 0 104 104" aria-label="Play button" style="position:absolute; left:1171px; top:580px; width:104px; height:104px"><circle cx="52" cy="52" r="50" fill="#1B2B57"/><path d="M42 33 L74 52 L42 71 Z" fill="#F2EDE3"/></svg>
 <img src="deck/assets/b12f98cc0ae50dc39a54a7291fe72a9d.png" id="9067cd9c" data-crop="1 50% 100%" style="position:absolute; top:312px; left:128px; width:478px; height:640px; object-fit:cover; clip-path:inset(3px 0 0 2px)">
 
 </section>
@@ -449,11 +448,11 @@ function fZoom(st,dur){const v=F.v;v.style.transitionDuration=(dur||1.1)+'s';if(
   let tx=W/2-z*st.cx*k, ty=H/2-z*st.cy*k; tx=Math.min(0,Math.max(W-z*W,tx)); ty=Math.min(0,Math.max(H-z*H,ty));
   v.style.transform=`translate(${tx}px,${ty}px) scale(${z})`;}
 // playback speed eases down as the turn reaches its stop, so it never halts abruptly
-function fRate(rem){return F.base*Math.max(0.18,Math.min(1,Math.sqrt(Math.max(rem,0)/F.win)));}
+function fRate(rem){return F.base*Math.max(0.35,Math.min(1,Math.pow(Math.max(rem,0)/F.win,0.6)));}
 function fCheck(cur){const rem=F.target-cur;
   if(F.onNear&&rem<0.55*F.base/1.6){const n=F.onNear;F.onNear=null;n();}
-  if(rem<=0.012){F.v.pause();F.v.currentTime=F.target;const cb=F.onArrive;F.target=null;F.onArrive=null;cb&&cb();return true;}return false;}
-function fTick(){const v=F.v;if(F.target==null)return;if(fCheck(v.currentTime)||v.ended)return;v.playbackRate=fRate(F.target-v.currentTime);F.raf=requestAnimationFrame(fTick);}
+  if(rem<=0.012){F.v.pause();const cb=F.onArrive;F.target=null;F.onArrive=null;cb&&cb();return true;}return false;}
+function fTick(){const v=F.v;if(F.target==null)return;if(fCheck(v.currentTime)||v.ended)return;const r=Math.round(fRate(F.target-v.currentTime)*10)/10;if(Math.abs(r-v.playbackRate)>=0.1)v.playbackRate=r;F.raf=requestAnimationFrame(fTick);}
 function fPlayTo(T,base,win,onNear,onArrive){const v=F.v;cancelAnimationFrame(F.raf);F.target=T;F.base=base;F.win=win;F.onNear=onNear;F.onArrive=onArrive;v.playbackRate=fRate(T-v.currentTime);v.play().catch(()=>{});F.raf=requestAnimationFrame(fTick);}
 function fSeek(T){const v=F.v;cancelAnimationFrame(F.raf);v.pause();F.target=null;v.currentTime=T;}
 function fountainEnter(n){F.v=document.getElementById('f360');if(!F.v)return;F.v.style.transition='none';fZoom(null);void F.v.offsetWidth;F.v.style.transition='';
