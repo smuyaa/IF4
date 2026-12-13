@@ -62,7 +62,7 @@ a{color:inherit}
 .ph-comment p b{display:inline;margin-right:4px}
 .ph-comment>div>span{display:block;font-size:11px;color:#888;margin-top:3px}
 .ph-comment svg{margin-top:4px;flex:none}
-#f360{transform-origin:0 0;transition:transform 1.1s cubic-bezier(.45,0,.2,1);will-change:transform}
+#f360{transform-origin:0 0;transition:transform .9s cubic-bezier(.4,0,.2,1);will-change:transform;backface-visibility:hidden;transform:translateZ(0)}
 .rule-draw{transform-origin:0 50%;animation:rule-draw .9s cubic-bezier(.45,0,.2,1) .15s both}
 @keyframes rule-draw{from{transform:scaleX(0)}}
 .xicon{display:block;width:34px;height:34px;color:#2E5EA6}
@@ -346,7 +346,7 @@ section {
 <h2 class="heading in" style="--i:0;font-size:65px;line-height:1">The Fountain Taste Test</h2>
 <p class="lede in" style="--i:1;margin:0;width:640px;font-size:30px;line-height:1.35;text-align:right">Effluent brings reclaimed-water education into a familiar public space.</p></div>
 <div class="rule-draw" style="position:absolute;left:128px;top:226px;width:1664px;height:2px;background:#1B2B57"></div>
-<div class="f360 enter-zoom" style="position:absolute; left:128px; top:308px; width:1152px; height:648px; border-radius:20px; overflow:hidden"><video id="f360" src="deck/assets/fountain-360-x3.mp4" poster="deck/assets/28fbec292b4ab6ae4d56ba094e958423.jpg" playsinline muted preload="auto" aria-label="3D model of the Effluent fountain: a carton-shaped kiosk with a drinking spout and bottle filler in Grand Park, beside a Trace the Water Loop sign" style="display:block; width:100%; height:100%; object-fit:cover"></video></div>
+<div class="f360 enter-zoom" style="position:absolute; left:128px; top:308px; width:1152px; height:648px; border-radius:20px; overflow:hidden"><video id="f360" src="deck/assets/fountain-360-steps.mp4" poster="deck/assets/28fbec292b4ab6ae4d56ba094e958423.jpg" playsinline muted preload="auto" aria-label="3D model of the Effluent fountain: a carton-shaped kiosk with a drinking spout and bottle filler in Grand Park, beside a Trace the Water Loop sign" style="display:block; width:100%; height:100%; object-fit:cover"></video></div>
 <p class="in" style="--i:3;position:absolute;left:128px;top:976px;margin:0"><a class="small-link" href="https://claude.ai/artifact/HDcdryNDUvHeZVR5nxAELv">Open the 3D model ↗</a></p>
 <div class="steps big-steps" style="position:absolute;left:1336px;top:308px;width:456px;height:648px;justify-content:space-between;gap:0;margin:0">
 <div class="step fragment"><p class="num">01</p><div><p class="step-t">Taste it</p><p class="step-d">Try Effluent at the fountain.</p></div></div>
@@ -436,28 +436,28 @@ function fit(){
 addEventListener('resize',fit);fit();
 function frags(i){return [...slides[i].querySelectorAll('.fragment')];}
 
-// fountain 360: spin once on arrival, then each step turns to a side and zooms in (video holds three turns, no looping)
-const F={v:null,target:null,raf:0,onNear:null,onArrive:null,base:1.6,win:0.8,
+// fountain 360: spin once on arrival, then each step turns to a side and zooms in.
+// The video only ever moves at a steady speed and only zooms while it is standing still, so nothing shakes.
+const F={v:null,target:null,raf:0,onArrive:null,rate:1,
   mid:{cx:985,cy:520,z:1.45},
-  steps:[{t:10.6,cx:905,cy:575,z:3.4},{t:13.6,cx:972,cy:470,z:2.6},{t:18.0,cx:1032,cy:418,z:3.6},{t:21.0,cx:1292,cy:700,z:3.6}]};
-function fZoom(st,dur){const v=F.v;v.style.transitionDuration=(dur||1.1)+'s';if(!st){v.style.transform='none';return;}
+  steps:[{t:10.6,cx:905,cy:575,z:3.2},{t:13.6,cx:972,cy:470,z:2.5},{t:18.0,cx:1032,cy:418,z:3.3},{t:21.0,cx:1292,cy:700,z:3.3}]};
+function fZoom(st,dur){const v=F.v;v.style.transitionDuration=(dur||0.9)+'s';if(!st){v.style.transform='translateZ(0)';return;}
   const W=v.clientWidth,H=v.clientHeight,k=W/1920,z=st.z;
   let tx=W/2-z*st.cx*k, ty=H/2-z*st.cy*k; tx=Math.min(0,Math.max(W-z*W,tx)); ty=Math.min(0,Math.max(H-z*H,ty));
-  v.style.transform=`translate(${tx}px,${ty}px) scale(${z})`;}
-// playback speed eases down as the turn reaches its stop, so it never halts abruptly
-function fRate(rem){return F.base*Math.max(0.35,Math.min(1,Math.pow(Math.max(rem,0)/F.win,0.6)));}
-function fCheck(cur){const rem=F.target-cur;
-  if(F.onNear&&rem<0.55*F.base/1.6){const n=F.onNear;F.onNear=null;n();}
-  if(rem<=0.012){F.v.pause();const cb=F.onArrive;F.target=null;F.onArrive=null;cb&&cb();return true;}return false;}
-function fTick(){const v=F.v;if(F.target==null)return;if(fCheck(v.currentTime)||v.ended)return;const r=Math.round(fRate(F.target-v.currentTime)*10)/10;if(Math.abs(r-v.playbackRate)>=0.1)v.playbackRate=r;F.raf=requestAnimationFrame(fTick);}
-function fPlayTo(T,base,win,onNear,onArrive){const v=F.v;cancelAnimationFrame(F.raf);F.target=T;F.base=base;F.win=win;F.onNear=onNear;F.onArrive=onArrive;v.playbackRate=fRate(T-v.currentTime);v.play().catch(()=>{});F.raf=requestAnimationFrame(fTick);}
+  v.style.transform=`translate3d(${tx.toFixed(1)}px,${ty.toFixed(1)}px,0) scale(${z})`;}
+function fTick(){const v=F.v;if(F.target==null)return;const rem=F.target-v.currentTime;
+  if(rem<=0.015||v.ended){v.pause();const cb=F.onArrive;F.target=null;F.onArrive=null;cb&&cb();return;}
+  if(rem<0.45&&v.playbackRate>F.rate*0.6)v.playbackRate=F.rate*0.55;   // one gentle slow-down just before the stop
+  F.raf=requestAnimationFrame(fTick);}
+function fPlayTo(T,rate,onArrive){const v=F.v;cancelAnimationFrame(F.raf);F.target=T;F.rate=rate;F.onArrive=onArrive;v.playbackRate=rate;v.play().catch(()=>{});F.raf=requestAnimationFrame(fTick);}
 function fSeek(T){const v=F.v;cancelAnimationFrame(F.raf);v.pause();F.target=null;v.currentTime=T;}
 function fountainEnter(n){F.v=document.getElementById('f360');if(!F.v)return;F.v.style.transition='none';fZoom(null);void F.v.offsetWidth;F.v.style.transition='';
-  if(n===0){F.v.currentTime=0;fPlayTo(10,1.8,1.4,null,null);}else{const st=F.steps[n-1];fSeek(st.t);requestAnimationFrame(()=>fZoom(st));}}
+  if(n===0){F.v.currentTime=0;fPlayTo(10.6,1.7,null);}else{const st=F.steps[n-1];fSeek(st.t);requestAnimationFrame(()=>fZoom(st));}}
 function fountainStep(n,fwd){if(!F.v)return;const st=n>0?F.steps[n-1]:null;
-  if(!fwd||F.v.currentTime>st.t){fSeek(st?st.t:10);fZoom(st,0.8);return;}
-  if(n>1)fZoom(F.mid,0.9);
-  fPlayTo(st.t,1.7,0.9,()=>fZoom(st,1.0),null);}
+  if(!fwd||F.v.currentTime>st.t+0.05){fSeek(st?st.t:10.6);fZoom(st,0.7);return;}
+  if(Math.abs(F.v.currentTime-st.t)<0.06&&F.target==null){fZoom(st,0.85);return;}   // already facing it: zoom straight in
+  const go=()=>fPlayTo(st.t,Math.max(0.3,(st.t-F.v.currentTime)/1.8),()=>fZoom(st,0.85));   // every step's turn takes the same 1.8 s
+  if(n>1){fZoom(F.mid,0.45);setTimeout(go,470);}else go();}
 function fountainLeave(){if(F.v){cancelAnimationFrame(F.raf);F.v.pause();F.target=null;}}
 function setFrags(i,n){frags(i).forEach((f,k)=>{f.classList.toggle('visible',k<n);f.classList.toggle('current-fragment',k===n-1);});}
 function media(i,play){if(slides[i].id==='fountain1'){play?fountainEnter(frag):fountainLeave();}slides[i].querySelectorAll('video[data-autoplay]').forEach(v=>{if(play){v.currentTime=0;v.play().catch(()=>{v.muted=true;v.play();});}else v.pause();});}
