@@ -65,6 +65,7 @@ a{color:inherit}
 .ph-comment p b{display:inline;margin-right:4px}
 .ph-comment>div>span{display:block;font-size:11px;color:#888;margin-top:3px}
 .ph-comment svg{margin-top:4px;flex:none}
+#f360{transform-origin:0 0;transition:transform 1.1s cubic-bezier(.45,0,.2,1);will-change:transform}
 .rule-draw{transform-origin:0 50%;animation:rule-draw .9s cubic-bezier(.45,0,.2,1) .15s both}
 @keyframes rule-draw{from{transform:scaleX(0)}}
 .xicon{display:block;width:34px;height:34px;color:#2E5EA6}
@@ -255,14 +256,14 @@ section {
 </div>
 </div>
 </div>
-<img id="video" src="deck/assets/49bc36c44359f179bee20265d60f3c52.jpg" alt="Still from the Effluent product video: the unfolded carton showing the front label, side panel and back panel" style="position:absolute; left:654px; top:312px; width:1138px; height:640px; object-fit:cover">
+<img id="video" src="deck/assets/product-video-v7-still.jpg" alt="Still from the Effluent product video: the unfolded carton showing the front label, side panel and back panel" style="position:absolute; left:654px; top:312px; width:1138px; height:640px; object-fit:cover">
 <svg class="deco-fade" width="104" height="104" viewBox="0 0 104 104" aria-label="Play button" style="position:absolute; left:1171px; top:580px; width:104px; height:104px"><circle cx="52" cy="52" r="50" fill="#1B2B57"/><path d="M42 33 L74 52 L42 71 Z" fill="#F2EDE3"/></svg>
 <img src="deck/assets/b12f98cc0ae50dc39a54a7291fe72a9d.png" id="9067cd9c" data-crop="1 50% 100%" style="position:absolute; top:312px; left:128px; width:478px; height:640px; object-fit:cover; clip-path:inset(3px 0 0 2px)">
 
 </section>
 
 <section id="productvideo" data-transition="fade" style="padding:0; background:#F3F0EB linear-gradient(180deg, #F3F0EB 0%, #F0ECE5 70%, #DCD7CB 100%)">
-<video class="" data-autoplay="1" id="video" src="deck/assets/618d88b173d9d3454993e9967253cc10.mp4" poster="deck/assets/49bc36c44359f179bee20265d60f3c52.jpg" playsinline preload="auto" aria-label="Effluent product video: the carton unfolds to show the front label, side panel and back panel" style="position:absolute; left:0px; top:0px; width:1920px; height:1080px; object-fit:cover"></video>
+<video class="" data-autoplay="1" id="video" src="deck/assets/product-video-v7.mp4" poster="deck/assets/product-video-v7-still.jpg" playsinline preload="auto" aria-label="Effluent product video: the carton unfolds to show the front label, side panel and back panel" style="position:absolute; left:0px; top:0px; width:1920px; height:1080px; object-fit:cover"></video>
 
 </section>
 
@@ -349,7 +350,7 @@ section {
 <h2 class="heading in" style="--i:0;font-size:65px;line-height:1">The Fountain Taste Test</h2>
 <p class="lede in" style="--i:1;margin:0;width:640px;font-size:30px;line-height:1.35;text-align:right">Effluent brings reclaimed-water education into a familiar public space.</p></div>
 <div class="rule-draw" style="position:absolute;left:128px;top:226px;width:1664px;height:2px;background:#1B2B57"></div>
-<video class="enter-zoom" data-autoplay="1" src="deck/assets/042854d1939f42caee549c8cd9e2b4a7.mp4" poster="deck/assets/28fbec292b4ab6ae4d56ba094e958423.jpg" playsinline muted loop preload="auto" aria-label="3D model of the Effluent fountain: a carton-shaped kiosk with a drinking spout and bottle filler in Grand Park, beside a Trace the Water Loop sign" style="position:absolute; left:128px; top:308px; width:1152px; height:648px; object-fit:cover; border-radius:20px"></video>
+<div class="f360 enter-zoom" style="position:absolute; left:128px; top:308px; width:1152px; height:648px; border-radius:20px; overflow:hidden"><video id="f360" src="deck/assets/fountain-360-x3.mp4" poster="deck/assets/28fbec292b4ab6ae4d56ba094e958423.jpg" playsinline muted preload="auto" aria-label="3D model of the Effluent fountain: a carton-shaped kiosk with a drinking spout and bottle filler in Grand Park, beside a Trace the Water Loop sign" style="display:block; width:100%; height:100%; object-fit:cover"></video></div>
 <p class="in" style="--i:3;position:absolute;left:128px;top:976px;margin:0"><a class="small-link" href="https://claude.ai/artifact/HDcdryNDUvHeZVR5nxAELv">Open the 3D model ↗</a></p>
 <div class="steps big-steps" style="position:absolute;left:1336px;top:308px;width:456px;height:648px;justify-content:space-between;gap:0;margin:0">
 <div class="step fragment"><p class="num">01</p><div><p class="step-t">Taste it</p><p class="step-d">Try Effluent at the fountain.</p></div></div>
@@ -438,8 +439,32 @@ function fit(){
 }
 addEventListener('resize',fit);fit();
 function frags(i){return [...slides[i].querySelectorAll('.fragment')];}
+
+// fountain 360: spin once on arrival, then each step turns to a side and zooms in (video holds three turns, no looping)
+const F={v:null,target:null,raf:0,onNear:null,onArrive:null,base:1.6,win:0.8,
+  mid:{cx:985,cy:520,z:1.45},
+  steps:[{t:10.6,cx:905,cy:575,z:3.4},{t:13.6,cx:972,cy:470,z:2.6},{t:18.0,cx:1032,cy:418,z:3.6},{t:21.0,cx:1292,cy:700,z:3.6}]};
+function fZoom(st,dur){const v=F.v;v.style.transitionDuration=(dur||1.1)+'s';if(!st){v.style.transform='none';return;}
+  const W=v.clientWidth,H=v.clientHeight,k=W/1920,z=st.z;
+  let tx=W/2-z*st.cx*k, ty=H/2-z*st.cy*k; tx=Math.min(0,Math.max(W-z*W,tx)); ty=Math.min(0,Math.max(H-z*H,ty));
+  v.style.transform=`translate(${tx}px,${ty}px) scale(${z})`;}
+// playback speed eases down as the turn reaches its stop, so it never halts abruptly
+function fRate(rem){return F.base*Math.max(0.18,Math.min(1,Math.sqrt(Math.max(rem,0)/F.win)));}
+function fCheck(cur){const rem=F.target-cur;
+  if(F.onNear&&rem<0.55*F.base/1.6){const n=F.onNear;F.onNear=null;n();}
+  if(rem<=0.012){F.v.pause();F.v.currentTime=F.target;const cb=F.onArrive;F.target=null;F.onArrive=null;cb&&cb();return true;}return false;}
+function fTick(){const v=F.v;if(F.target==null)return;if(fCheck(v.currentTime)||v.ended)return;v.playbackRate=fRate(F.target-v.currentTime);F.raf=requestAnimationFrame(fTick);}
+function fPlayTo(T,base,win,onNear,onArrive){const v=F.v;cancelAnimationFrame(F.raf);F.target=T;F.base=base;F.win=win;F.onNear=onNear;F.onArrive=onArrive;v.playbackRate=fRate(T-v.currentTime);v.play().catch(()=>{});F.raf=requestAnimationFrame(fTick);}
+function fSeek(T){const v=F.v;cancelAnimationFrame(F.raf);v.pause();F.target=null;v.currentTime=T;}
+function fountainEnter(n){F.v=document.getElementById('f360');if(!F.v)return;F.v.style.transition='none';fZoom(null);void F.v.offsetWidth;F.v.style.transition='';
+  if(n===0){F.v.currentTime=0;fPlayTo(10,1.8,1.4,null,null);}else{const st=F.steps[n-1];fSeek(st.t);requestAnimationFrame(()=>fZoom(st));}}
+function fountainStep(n,fwd){if(!F.v)return;const st=n>0?F.steps[n-1]:null;
+  if(!fwd||F.v.currentTime>st.t){fSeek(st?st.t:10);fZoom(st,0.8);return;}
+  if(n>1)fZoom(F.mid,0.9);
+  fPlayTo(st.t,1.7,0.9,()=>fZoom(st,1.0),null);}
+function fountainLeave(){if(F.v){cancelAnimationFrame(F.raf);F.v.pause();F.target=null;}}
 function setFrags(i,n){frags(i).forEach((f,k)=>{f.classList.toggle('visible',k<n);f.classList.toggle('current-fragment',k===n-1);});}
-function media(i,play){slides[i].querySelectorAll('video[data-autoplay]').forEach(v=>{if(play){v.currentTime=0;v.play().catch(()=>{v.muted=true;v.play();});}else v.pause();});}
+function media(i,play){if(slides[i].id==='fountain1'){play?fountainEnter(frag):fountainLeave();}slides[i].querySelectorAll('video[data-autoplay]').forEach(v=>{if(play){v.currentTime=0;v.play().catch(()=>{v.muted=true;v.play();});}else v.pause();});}
 function finishAll(){running.forEach(a=>{try{a.finish();}catch(e){}});running=[];}
 function rect(el){const r=el.getBoundingClientRect(),s=stage.getBoundingClientRect();return{x:(r.left-s.left)/scale,y:(r.top-s.top)/scale,w:r.width/scale,h:r.height/scale};}
 const EASE='cubic-bezier(.22,.61,.36,1)';
@@ -521,8 +546,8 @@ function waveTo(old,n,i,dir){
   Promise.all(anims.map(a=>a.finished.catch(()=>{}))).then(()=>{ov.remove();busy=false;});
   history.replaceState(null,'','#'+(i+1));
 }
-function next(){if(busy)return;const f=frags(cur);if(frag<f.length){frag++;setFrags(cur,frag);}else show(cur+1,1);}
-function prev(){if(busy)return;if(frag>0){frag--;setFrags(cur,frag);}else show(cur-1,-1);}
+function next(){if(busy)return;const f=frags(cur);if(frag<f.length){frag++;setFrags(cur,frag);if(slides[cur].id==='fountain1')fountainStep(frag,true);}else show(cur+1,1);}
+function prev(){if(busy)return;if(frag>0){frag--;setFrags(cur,frag);if(slides[cur].id==='fountain1')fountainStep(frag,false);}else show(cur-1,-1);}
 function goFs(){if(!document.fullscreenElement&&document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(()=>{});}
 function toggleFs(){document.fullscreenElement?document.exitFullscreen():goFs();}
 let armed=true;
