@@ -1,0 +1,59 @@
+{
+  "v": 5,
+  "attachments": {},
+  "cover": "cover",
+  "createdOnFiles": {
+    "at": "2026-12-12T01:16:02Z",
+    "v": 1
+  },
+  "designSystems": [],
+  "faces": {
+    "dm-sans": {
+      "family": "DM Sans",
+      "href": "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400..700&display=swap"
+    },
+    "jetbrains-mono": {
+      "family": "JetBrains Mono",
+      "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap"
+    }
+  },
+  "format": {
+    "shared": [
+      "project/deck.css"
+    ],
+    "v": 1
+  },
+  "lists": "css",
+  "order": [
+    "cover",
+    "product",
+    "productvideo",
+    "marisol",
+    "theo",
+    "poster",
+    "social2",
+    "social1",
+    "fountain1",
+    "fountain2",
+    "thanks"
+  ],
+  "sections": {
+    "s1": {
+      "description": "Effluent: the product, its carton and the product video",
+      "start": "cover"
+    },
+    "s2": {
+      "description": "Two personas from LA’s communities",
+      "start": "marisol"
+    },
+    "s3": {
+      "description": "Print poster and two social media ads",
+      "start": "poster"
+    },
+    "s4": {
+      "description": "Guerrilla: the Fountain Taste Test in Grand Park",
+      "start": "fountain1"
+    }
+  },
+  "title": "Effluent pitch deck"
+}
