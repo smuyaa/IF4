@@ -441,13 +441,12 @@ function frags(i){return [...slides[i].querySelectorAll('.fragment')];}
 const F={v:null,target:null,raf:0,onArrive:null,rate:1,
   mid:{cx:985,cy:520,z:1.45},
   steps:[{t:10.6,cx:905,cy:575,z:3.2},{t:13.6,cx:972,cy:470,z:2.5},{t:18.0,cx:1032,cy:418,z:3.3},{t:21.0,cx:1292,cy:700,z:3.3}]};
-function fZoom(st,dur){const v=F.v;v.style.transitionDuration=(dur||0.9)+'s';if(!st){v.style.transform='translateZ(0)';return;}
+function fZoom(st,dur,ease){const v=F.v;v.style.transitionDuration=(dur||0.9)+'s';v.style.transitionTimingFunction=ease||'';if(!st){v.style.transform='translateZ(0)';return;}
   const W=v.clientWidth,H=v.clientHeight,k=W/1920,z=st.z;
   let tx=W/2-z*st.cx*k, ty=H/2-z*st.cy*k; tx=Math.min(0,Math.max(W-z*W,tx)); ty=Math.min(0,Math.max(H-z*H,ty));
   v.style.transform=`translate3d(${tx.toFixed(1)}px,${ty.toFixed(1)}px,0) scale(${z})`;}
 function fTick(){const v=F.v;if(F.target==null)return;const rem=F.target-v.currentTime;
   if(rem<=0.015||v.ended){v.pause();const cb=F.onArrive;F.target=null;F.onArrive=null;cb&&cb();return;}
-  if(rem<0.45&&v.playbackRate>F.rate*0.6)v.playbackRate=F.rate*0.55;   // one gentle slow-down just before the stop
   F.raf=requestAnimationFrame(fTick);}
 function fPlayTo(T,rate,onArrive){const v=F.v;cancelAnimationFrame(F.raf);F.target=T;F.rate=rate;F.onArrive=onArrive;v.playbackRate=rate;v.play().catch(()=>{});F.raf=requestAnimationFrame(fTick);}
 function fSeek(T){const v=F.v;cancelAnimationFrame(F.raf);v.pause();F.target=null;v.currentTime=T;}
@@ -456,7 +455,7 @@ function fountainEnter(n){F.v=document.getElementById('f360');if(!F.v)return;F.v
 function fountainStep(n,fwd){if(!F.v)return;const st=n>0?F.steps[n-1]:null;
   if(!fwd||F.v.currentTime>st.t+0.05){fSeek(st?st.t:10.6);fZoom(st,0.7);return;}
   if(Math.abs(F.v.currentTime-st.t)<0.06&&F.target==null){fZoom(st,0.85);return;}   // already facing it: zoom straight in
-  const go=()=>fPlayTo(st.t,Math.max(0.3,(st.t-F.v.currentTime)/1.8),()=>fZoom(st,0.85));   // every step's turn takes the same 1.8 s
+  const go=()=>fPlayTo(st.t,Math.max(0.3,(st.t-F.v.currentTime)/1.8),()=>fZoom(st,0.8,'cubic-bezier(.2,.75,.25,1)'));   // every step's turn takes the same 1.8 s
   if(n>1){fZoom(F.mid,0.45);setTimeout(go,470);}else go();}
 function fountainLeave(){if(F.v){cancelAnimationFrame(F.raf);F.v.pause();F.target=null;}}
 function setFrags(i,n){frags(i).forEach((f,k)=>{f.classList.toggle('visible',k<n);f.classList.toggle('current-fragment',k===n-1);});}
