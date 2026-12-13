@@ -74,19 +74,18 @@ section {
 .atom-o p { font-size: 44px; color: var(--cream); }
 .atom-h { width: 64px; height: 64px; top: 128px; background: var(--cream); border: 3px solid var(--navy); z-index: 1; }
 .atom-h p { font-size: 30px; color: var(--navy); }
-.atom-h1 { left: 32px; animation: ride-l 0.62s cubic-bezier(.45,0,.25,1) 0.6s both, h-settle 0.45s ease-out 1.22s both; }
-.atom-h2 { left: 204px; animation: ride-r 0.62s cubic-bezier(.45,0,.25,1) 0.72s both, h-settle 0.45s ease-out 1.34s both; }
+.atom-h1 { left: 32px; animation: ride-l 1s linear 0.6s both; will-change: transform; }
+.atom-h2 { left: 204px; animation: ride-r 1s linear 0.72s both; will-change: transform; }
 .bond { position: absolute; top: 108px; width: 132px; height: 3px; background: var(--navy); }
 .bond-l { left: 41px; transform: rotate(-49.3deg); animation: draw-l 0.62s cubic-bezier(.45,0,.25,1) 0.6s both; }
 .bond-r { left: 127px; transform: rotate(49.3deg); animation: draw-r 0.62s cubic-bezier(.45,0,.25,1) 0.72s both; }
 @keyframes fade-atom { from { opacity: 0; } }
 @keyframes atom-pop { 0% { opacity: 0; transform: scale(0.2); } 45% { opacity: 1; } 100% { opacity: 1; transform: scale(1); } }
 @keyframes atom-ripple { 0% { opacity: 0.7; transform: scale(1); } 100% { opacity: 0; transform: scale(2.4); } }
-@keyframes ride-l { 0% { opacity: 0; transform: translate(86px, -100px) scale(0.7); } 25% { opacity: 1; } 100% { opacity: 1; transform: none; } }
-@keyframes ride-r { 0% { opacity: 0; transform: translate(-86px, -100px) scale(0.7); } 25% { opacity: 1; } 100% { opacity: 1; transform: none; } }
-@keyframes h-settle { 0% { scale: 1; } 40% { scale: 1.16; } 100% { scale: 1; } }
-@keyframes draw-l { from { transform: translate(43px, -50px) rotate(-49.3deg) scaleX(0); } }
-@keyframes draw-r { from { transform: translate(-43px, -50px) rotate(49.3deg) scaleX(0); } }
+@keyframes ride-l { 0% { opacity: 0; transform: translate(86px, -100px) scale(0.7); animation-timing-function: cubic-bezier(.45,0,.25,1); } 15% { opacity: 1; } 62% { opacity: 1; transform: translate(0px, 0px) scale(1); animation-timing-function: cubic-bezier(.3,0,.4,1); } 78% { transform: translate(0px, 0px) scale(1.12); animation-timing-function: cubic-bezier(.4,0,.3,1); } 100% { opacity: 1; transform: translate(0px, 0px) scale(1); } }
+@keyframes ride-r { 0% { opacity: 0; transform: translate(-86px, -100px) scale(0.7); animation-timing-function: cubic-bezier(.45,0,.25,1); } 15% { opacity: 1; } 62% { opacity: 1; transform: translate(0px, 0px) scale(1); animation-timing-function: cubic-bezier(.3,0,.4,1); } 78% { transform: translate(0px, 0px) scale(1.12); animation-timing-function: cubic-bezier(.4,0,.3,1); } 100% { opacity: 1; transform: translate(0px, 0px) scale(1); } }
+@keyframes draw-l { from { transform: translate(43px, -50px) rotate(-49.3deg) scaleX(0); } to { transform: translate(0px, 0px) rotate(-49.3deg) scaleX(1); } }
+@keyframes draw-r { from { transform: translate(-43px, -50px) rotate(49.3deg) scaleX(0); } to { transform: translate(0px, 0px) rotate(49.3deg) scaleX(1); } }
 
 /* a different entrance for each slide */
 @keyframes enter-blur { from { opacity: 0; filter: blur(14px); transform: scale(1.06); } }
