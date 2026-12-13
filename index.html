@@ -2,19 +2,13 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Effluent pitch deck</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400..700&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
-html,body{margin:0;height:100%;background:#0f1730;overflow:hidden}
-#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden}
-#stage>section{position:absolute;left:0;top:0;width:1920px;height:1080px;box-sizing:border-box;display:none}
-#stage>section.on{display:block}
-#stage>section.leave-fade{display:block;animation:vfade .6s ease both}
-#stage>section.leave-push{display:block;animation:vpush .7s cubic-bezier(.4,0,.2,1) both}
-#stage>section.enter-push{animation:vpushin .7s cubic-bezier(.4,0,.2,1) both}
-@keyframes vfade{to{opacity:0}}
-@keyframes vpush{to{transform:translateX(-100%)}}
-@keyframes vpushin{from{transform:translateX(100%)}}
+html,body{margin:0;height:100%;background:#F2EDE3;overflow:hidden}
+body.idle{cursor:none}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;background:#F2EDE3}
+#stage>section{position:absolute;left:0;top:0;width:1920px;height:1080px;box-sizing:border-box;display:none;background:#F2EDE3;backface-visibility:hidden}
+#stage>section.on{display:block;z-index:1}
+#stage>section.old{display:block;z-index:0}
 .xicon{display:block;width:34px;height:34px;color:#2E5EA6}
-#nav{position:fixed;right:16px;bottom:12px;font:13px/1 system-ui,sans-serif;color:#9fb4d6;user-select:none}
-#nav button{background:none;border:1px solid #3a4a75;color:#cfdcf2;border-radius:6px;padding:6px 10px;margin-left:6px;cursor:pointer}
 :root {
   --cream: #F2EDE3;
   --navy: #1B2B57;
@@ -324,38 +318,66 @@ section {
 </section>
 
 </div>
-<div id="nav"><span id="count"></span><button id="prev" aria-label="Previous">&#8592;</button><button id="next" aria-label="Next">&#8594;</button><button id="fs" aria-label="Full screen">Full screen</button></div>
 <script>
 const stage=document.getElementById('stage');
 const slides=[...stage.children];
-let cur=0, frag=0;
-function fit(){const s=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform=`scale(${s}) translate(-50%,-50%)`;}
+let cur=0, frag=0, scale=1, running=[];
+function fit(){scale=Math.max(innerWidth/1920,innerHeight/1080);stage.style.transform=`scale(${scale}) translate(-50%,-50%)`;}
 addEventListener('resize',fit);fit();
 function frags(i){return [...slides[i].querySelectorAll('.fragment')];}
 function setFrags(i,n){frags(i).forEach((f,k)=>{f.classList.toggle('visible',k<n);f.classList.toggle('current-fragment',k===n-1);});}
 function media(i,play){slides[i].querySelectorAll('video[data-autoplay]').forEach(v=>{if(play){v.currentTime=0;v.play().catch(()=>{v.muted=true;v.play();});}else v.pause();});}
+function finishAll(){running.forEach(a=>{try{a.finish();}catch(e){}});running=[];}
+function rect(el){const r=el.getBoundingClientRect(),s=stage.getBoundingClientRect();return{x:(r.left-s.left)/scale,y:(r.top-s.top)/scale,w:r.width/scale,h:r.height/scale};}
+const EASE='cubic-bezier(.22,.61,.36,1)';
 function show(i,dir){
   if(i<0||i>=slides.length||i===cur)return;
-  const old=slides[cur];const t=dir>0?(old.dataset.transition||'fade'):'fade';
-  old.classList.remove('on');media(cur,false);
-  const cls=t==='push'?'leave-push':'leave-fade';
-  old.classList.add(cls);setTimeout(()=>old.classList.remove(cls),700);
-  cur=i;const n=slides[i];
-  n.classList.remove('on','enter-push');void n.offsetWidth;
-  n.classList.add('on');if(t==='push'&&dir>0)n.classList.add('enter-push');
-  frag=dir>0?0:frags(i).length;setFrags(i,frag);media(i,true);
-  document.getElementById('count').textContent=(i+1)+' / '+slides.length;
+  finishAll();
+  const old=slides[cur], n=slides[i];
+  const t=dir>0?(old.dataset.transition||'fade'):'fade';
+  media(cur,false);
+  // shared elements (magic move): measure before swapping
+  const pairs=[];
+  if(t==='magic'){n.classList.add('on');n.style.visibility='hidden';
+    n.querySelectorAll('[id]').forEach(el=>{const o=old.querySelector('#'+CSS.escape(el.id));if(o)pairs.push([o,el,rect(o),rect(el)]);});
+    n.classList.remove('on');n.style.visibility='';}
+  old.classList.remove('on');old.classList.add('old');
+  n.classList.add('on');
+  cur=i;frag=dir>0?0:frags(i).length;setFrags(i,frag);
+  const anims=[];
+  if(t==='push'){
+    anims.push(old.animate([{transform:'translateX(0)'},{transform:'translateX(-100%)'}],{duration:800,easing:'cubic-bezier(.65,0,.35,1)'}));
+    anims.push(n.animate([{transform:'translateX(100%)'},{transform:'translateX(0)'}],{duration:800,easing:'cubic-bezier(.65,0,.35,1)'}));
+  }else{
+    if(pairs.length){
+      const shared=pairs.map(p=>p[1]);
+      const ob=getComputedStyle(old).backgroundColor, nb=getComputedStyle(n).backgroundColor;
+      anims.push(n.animate([{backgroundColor:ob},{backgroundColor:nb}],{duration:700,easing:'ease-in-out'}));
+      [...n.children].forEach(c=>{if(!shared.some(s=>c===s||c.contains(s)))anims.push(c.animate([{opacity:0},{opacity:1}],{duration:600,easing:'ease-in-out'}));});
+      [...old.children].forEach(c=>{if(!pairs.some(p=>c===p[0]||c.contains(p[0])))anims.push(c.animate([{opacity:1},{opacity:0}],{duration:400,easing:'ease-out',fill:'forwards'}));});
+    }else anims.push(n.animate([{opacity:0},{opacity:1}],{duration:t==='magic'?650:750,easing:'ease-in-out'}));
+    pairs.forEach(([o,el,a,b])=>{
+      o.style.visibility='hidden';
+      const dx=a.x-b.x,dy=a.y-b.y,sx=a.w/b.w,sy=a.h/b.h;
+      anims.push(el.animate([{transformOrigin:'0 0',transform:`translate(${dx}px,${dy}px) scale(${sx},${sy})`,opacity:1},{transformOrigin:'0 0',transform:'none',opacity:1}],{duration:800,easing:EASE}));
+    });
+  }
+  running=anims;
+  Promise.all(anims.map(a=>a.finished.catch(()=>{}))).then(()=>{if(slides[cur]!==old){old.classList.remove('old');old.getAnimations({subtree:true}).forEach(a=>a.cancel());}pairs.forEach(([o])=>o.style.visibility='');});
+  setTimeout(()=>media(i,true),t==='magic'?350:200);
   history.replaceState(null,'','#'+(i+1));
 }
 function next(){const f=frags(cur);if(frag<f.length){frag++;setFrags(cur,frag);}else show(cur+1,1);}
 function prev(){if(frag>0){frag--;setFrags(cur,frag);}else show(cur-1,-1);}
-addEventListener('keydown',e=>{if(['ArrowRight','ArrowDown','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();next();}else if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(e.key)){e.preventDefault();prev();}else if(e.key==='f')toggleFs();});
-stage.addEventListener('click',e=>{if(e.target.closest('a'))return;next();});
-document.getElementById('next').onclick=next;document.getElementById('prev').onclick=prev;
-function toggleFs(){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();}
-document.getElementById('fs').onclick=toggleFs;
+function goFs(){if(!document.fullscreenElement&&document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(()=>{});}
+function toggleFs(){document.fullscreenElement?document.exitFullscreen():goFs();}
+addEventListener('keydown',e=>{
+  if(['ArrowRight','ArrowDown','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();goFs();next();}
+  else if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(e.key)){e.preventDefault();prev();}
+  else if(e.key==='f'||e.key==='F')toggleFs();});
+document.addEventListener('click',e=>{if(e.target.closest('a'))return;goFs();next();});
+let idle;addEventListener('mousemove',()=>{document.body.classList.remove('idle');clearTimeout(idle);idle=setTimeout(()=>document.body.classList.add('idle'),1500);});
 document.querySelectorAll('a[href^="http"]').forEach(a=>a.target='_blank');
 const start=Math.max(0,Math.min(slides.length-1,(parseInt(location.hash.slice(1))||1)-1));
 slides[start].classList.add('on');cur=start;setFrags(start,0);media(start,true);
-document.getElementById('count').textContent=(start+1)+' / '+slides.length;
 </script></body></html>
