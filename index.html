@@ -13,9 +13,6 @@ a{color:inherit}
 .measure *{animation:none!important;transition:none!important}
 .wave-ov{position:absolute;inset:0;z-index:5;pointer-events:none;overflow:hidden}
 .wave-ov svg{position:absolute;left:0;top:0;width:100%;height:130%;will-change:transform}
-#fsHint{position:fixed;right:16px;bottom:14px;z-index:10;display:flex;align-items:center;gap:5px;font:500 10px/1 'DM Sans',system-ui,sans-serif;letter-spacing:.04em;color:#1B2B57;background:rgba(242,237,227,.75);border:1px solid rgba(27,43,87,.25);border-radius:999px;padding:5px 9px;cursor:pointer;opacity:.6;transition:opacity .4s ease}
-#fsHint:hover{opacity:1}
-#fsHint.gone{opacity:0;pointer-events:none}
 .small-link{font-family:'JetBrains Mono',monospace;font-size:16px;letter-spacing:.06em;text-transform:uppercase;color:#2E5EA6;text-decoration:none;border-bottom:1px solid rgba(46,94,166,.4);padding-bottom:2px}
 .big-steps .num{width:72px;height:72px;flex-basis:72px;line-height:72px;font-size:26px}
 .big-steps .step-t{font-size:36px;margin:6px 0 4px}
@@ -550,7 +547,7 @@ function prev(){if(busy)return;if(frag>0){frag--;setFrags(cur,frag);if(slides[cu
 function goFs(){if(!document.fullscreenElement&&document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(()=>{});}
 function toggleFs(){document.fullscreenElement?document.exitFullscreen():goFs();}
 let armed=true;
-function arm(){const h=document.getElementById('fsHint');armed=false;h.classList.add('gone');
+function arm(){armed=false;
   const go=()=>{slides[cur].getAnimations({subtree:true}).forEach(a=>{a.currentTime=0;a.play();});media(cur,true);};
   if(document.fullscreenElement||!document.documentElement.requestFullscreen){go();return;}
   let done=false;const once=()=>{if(done)return;done=true;setTimeout(go,120);};
@@ -561,11 +558,11 @@ addEventListener('keydown',e=>{
   if(['ArrowRight','ArrowDown','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();goFs();next();}
   else if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(e.key)){e.preventDefault();prev();}
   else if(e.key==='f'||e.key==='F')toggleFs();});
-document.addEventListener('click',e=>{if(e.target.closest('a'))return;if(armed){if(e.target.closest('#fsHint'))arm();return;}goFs();next();});
+document.addEventListener('click',e=>{if(e.target.closest('a'))return;if(armed){arm();return;}goFs();next();});
 let idle;addEventListener('mousemove',()=>{document.body.classList.remove('idle');clearTimeout(idle);idle=setTimeout(()=>document.body.classList.add('idle'),1500);});
 document.querySelectorAll('a[href^="http"]').forEach(a=>a.target='_blank');
 const start=Math.max(0,Math.min(slides.length-1,(parseInt(location.hash.slice(1))||1)-1));
 slides[start].classList.add('on');cur=start;setFrags(start,0);
 requestAnimationFrame(()=>slides[start].getAnimations({subtree:true}).forEach(a=>{a.pause();a.currentTime=0;}));
 </script>
-<button id="fsHint" aria-label="Enter full screen"><svg viewBox="0 0 16 16" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4"/></svg>Full screen</button></body></html>
+</body></html>
