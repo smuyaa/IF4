@@ -4,11 +4,13 @@
 <style>
 html,body{margin:0;height:100%;background:#F2EDE3;overflow:hidden;transition:background-color .7s ease}
 body.idle{cursor:none}
-#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;background:#F2EDE3}
-#stage>section{position:absolute;left:0;top:0;width:1920px;height:1080px;box-sizing:border-box;display:none;background:#F2EDE3;backface-visibility:hidden}
+#stage{position:absolute;left:50%;top:50%;width:var(--W,1920px);height:var(--H,1080px);transform-origin:0 0;overflow:hidden;background:#F2EDE3}
+#stage>section{position:absolute;left:0;top:0;width:100%;height:100%;box-sizing:border-box;display:none;background:#F2EDE3;backface-visibility:hidden}
 #stage>section.on{display:block;z-index:1}
 #stage>section.old{display:block;z-index:0}
 a{color:inherit}
+.inner{position:absolute;width:1920px;height:1080px;box-sizing:border-box;left:var(--ox,0);top:var(--oy,0)}
+.measure *{animation:none!important;transition:none!important}
 .xicon{display:block;width:34px;height:34px;color:#2E5EA6}
 :root {
   --cream: #F2EDE3;
@@ -323,7 +325,38 @@ section {
 const stage=document.getElementById('stage');
 const slides=[...stage.children];
 let cur=0, frag=0, scale=1, running=[];
-function fit(){scale=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform=`scale(${scale}) translate(-50%,-50%)`;}
+// wrap each slide's content in a 1920x1080 box; the slide itself stretches to the screen
+const bleed=[];
+slides.forEach(sec=>{const inner=document.createElement('div');inner.className='inner';
+  inner.style.padding=getComputedStyle(sec).padding;sec.style.setProperty('padding','0','important');
+  while(sec.firstChild)inner.appendChild(sec.firstChild);sec.appendChild(inner);});
+stage.classList.add('measure');
+slides.forEach(sec=>{sec.style.display='block';sec.style.visibility='hidden';
+  const inner=sec.firstChild, ir=inner.getBoundingClientRect(), k=ir.width/1920;
+  [...inner.querySelectorAll('img,video,svg.wv,svg')].forEach(el=>{
+    if(el.closest('svg')!==el&&el.tagName.toLowerCase()==='svg'&&el.parentElement.closest('svg'))return;
+    const r=el.getBoundingClientRect(),x=(r.left-ir.left)/k,y=(r.top-ir.top)/k,w=r.width/k,h=r.height/k,t=3;
+    const L=x<=t,R=x+w>=1920-t,T=y<=t,B=y+h>=1080-t;
+    if(!(L||R||T||B))return;
+    if((L||R)&&w<300&&!(T&&B))return; if((T||B)&&h<60&&!(L&&R))return;
+    bleed.push({el,L,R,T,B,w,h});});
+  sec.style.display='';sec.style.visibility='';});
+stage.classList.remove('measure');
+function fit(){
+  scale=Math.min(innerWidth/1920,innerHeight/1080);
+  const W=innerWidth/scale,H=innerHeight/scale,ex=W-1920,ey=H-1080;
+  stage.style.setProperty('--W',W+'px');stage.style.setProperty('--H',H+'px');
+  stage.style.setProperty('--ox',ex/2+'px');stage.style.setProperty('--oy',ey/2+'px');
+  stage.style.transform=`scale(${scale}) translate(-50%,-50%)`;
+  bleed.forEach(({el,L,R,T,B,w,h})=>{
+    let tx=0,ty=0,sw=0,sh=0;
+    if(L&&R){sw=ex;tx=-ex/2;}else if(L)tx=-ex/2;else if(R)tx=ex/2;
+    if(T&&B){sh=ey;ty=-ey/2;}else if(T)ty=-ey/2;else if(B)ty=ey/2;
+    el.style.translate=(tx||ty)?`${tx}px ${ty}px`:'';
+    if(sw||sh){el.style.width=(w+sw)+'px';el.style.height=(h+sh)+'px';
+      if(el.tagName==='svg')el.setAttribute('preserveAspectRatio','none');else el.style.objectFit='cover';}
+  });
+}
 addEventListener('resize',fit);fit();
 function frags(i){return [...slides[i].querySelectorAll('.fragment')];}
 function setFrags(i,n){frags(i).forEach((f,k)=>{f.classList.toggle('visible',k<n);f.classList.toggle('current-fragment',k===n-1);});}
