@@ -44,6 +44,20 @@ a{color:inherit}
 .ph-tabs{position:absolute;left:0;right:0;bottom:0;height:78px;background:#fff;border-top:1px solid #eee;display:flex;justify-content:space-around;align-items:flex-start;padding-top:14px;box-sizing:border-box}
 .ph-tabs svg{width:24px;height:24px;fill:#111}.ph-tabs svg[fill=none]{fill:none;stroke:#111}.ph-me{width:24px;height:24px;font-size:11px}
 .ph-home{position:absolute;left:50%;bottom:8px;width:134px;height:5px;margin-left:-67px;border-radius:3px;background:#111}
+.poster-text .eyebrow{margin-bottom:28px}
+.poster-text .name{font-size:88px}
+.poster-text .spec{margin-top:56px;border-bottom:none}
+.poster-text .row{display:block;padding:30px 0 32px;border-top:1.5px solid rgba(27,43,87,.35)}
+.poster-text .k{margin:0 0 14px}
+.poster-text .v{font-size:25px;line-height:1.55}
+.phone-rise{animation:phone-rise 1.1s cubic-bezier(.16,.84,.24,1) .1s both}
+@keyframes phone-rise{from{transform:translateY(760px)}}
+.poster-in{animation:poster-in 1.4s cubic-bezier(.2,.7,.2,1) both}
+@keyframes poster-in{0%{opacity:0;transform:scale(1.08);filter:brightness(.55) saturate(.6)}45%{opacity:1}100%{opacity:1;transform:none;filter:none}}
+.poster-wipe{animation:poster-wipe 1.2s cubic-bezier(.7,0,.2,1) .05s both}
+@keyframes poster-wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+.poster-wipe-inner{animation:poster-drift 1.6s cubic-bezier(.2,.7,.2,1) both}
+.poster-up{animation:phone-rise 1.1s cubic-bezier(.16,.84,.24,1) .1s both}
 .rule-draw{transform-origin:0 50%;animation:rule-draw .9s cubic-bezier(.45,0,.2,1) .15s both}
 @keyframes rule-draw{from{transform:scaleX(0)}}
 .xicon{display:block;width:34px;height:34px;color:#2E5EA6}
@@ -281,12 +295,16 @@ section {
 </section>
 
 <section id="poster" data-transition="fade">
-<svg class="deco-ripple" width="480" height="440" viewBox="0 0 480 440" aria-label="Water ripples" style="position:absolute;top:0px;width:480px;height:440px;left:1521px"><g fill="none" stroke="#A9C6E8" stroke-width="3"><circle cx="460" cy="60" r="110"/><circle cx="460" cy="60" r="190"/><circle cx="460" cy="60" r="270"/><circle cx="460" cy="60" r="350"/></g><circle cx="460" cy="60" r="34" fill="#2E5EA6"/></svg>
-<div class="col enter-blur">
-<p class="eyebrow in" style="--i:0">Print ad — Poster</p>
-<h2 class="name in" style="--i:1">The poster</h2>
+<img class="poster-wipe" src="deck/assets/poster-street.png" alt="Effluent street poster in a backlit frame on a stone building: a tap made of words like reclaimed, filtered and pure pours out the line Water with a story" style="position:absolute;left:0;top:0;width:980px;height:1080px;object-fit:cover;object-position:42% 50%">
+<div class="col-right poster-text" style="width:720px;top:90px;height:900px">
+<p class="eyebrow in" style="--i:0">Print Advertisement</p>
+<h2 class="name in" style="--i:1">Water with<br>a story.</h2>
+<div class="spec in" style="--i:2">
+<div class="row"><p class="k">Idea</p><p class="v">The faucet is built from words like “clean,” “filtered,” “reclaimed,” and “cycle,” making the water-treatment process the poster’s central image.</p></div>
+<div class="row"><p class="k">Placement</p><p class="v">Downtown LA displays near Grand Park, Civic Center, and Metro stops; expand to libraries and colleges across LA.</p></div>
+<div class="row"><p class="k">Timing</p><p class="v">Launch in 2031; continue through the planned 2032 rollout.</p></div>
 </div>
-
+</div>
 </section>
 
 <section id="social2" data-transition="fade">
@@ -298,7 +316,7 @@ section {
 </section>
 
 <section id="social1" data-transition="fade">
-<div class="phone-wrap enter-left" style="position:absolute;left:150px;top:74px;width:448px;height:920px;scale:1.4;transform-origin:0 0">
+<div class="phone-wrap phone-rise" style="position:absolute;left:150px;top:74px;width:448px;height:920px;scale:1.4;transform-origin:0 0">
 <div class="ph-btn" style="left:-4px;top:170px;height:34px"></div><div class="ph-btn" style="left:-4px;top:230px;height:64px"></div><div class="ph-btn" style="left:-4px;top:306px;height:64px"></div><div class="ph-btn" style="right:-4px;top:250px;height:100px"></div>
 <div class="ph-body"><div class="ph-screen">
 <div class="ph-status"><span>9:41</span><span class="ph-island"></span><span class="ph-icons"><svg width="18" height="11" viewBox="0 0 18 11"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="5" y="5" width="3" height="6" rx="1"/><rect x="10" y="2.5" width="3" height="8.5" rx="1"/><rect x="15" y="0" width="3" height="11" rx="1"/></svg><svg width="16" height="11" viewBox="0 0 16 11"><path d="M8 2.2c2.3 0 4.4.9 6 2.4l1.2-1.3A10.3 10.3 0 0 0 8 .4 10.3 10.3 0 0 0 .8 3.3L2 4.6a8.5 8.5 0 0 1 6-2.4zm0 3.6c1.3 0 2.5.5 3.4 1.3l1.2-1.3A6.6 6.6 0 0 0 8 4 6.6 6.6 0 0 0 3.4 5.8l1.2 1.3c.9-.8 2.1-1.3 3.4-1.3zM8 9.4l1.7-1.8a2.5 2.5 0 0 0-3.4 0z"/></svg><svg width="26" height="12" viewBox="0 0 26 12"><rect x=".5" y=".5" width="22" height="11" rx="3" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="19" height="8" rx="1.8"/><rect x="23.5" y="4" width="1.8" height="4" rx=".8" opacity=".4"/></svg></span></div>
@@ -308,13 +326,13 @@ section {
 <div class="ph-tabs"><svg viewBox="0 0 24 24"><path d="M3 11 12 3l9 8v10h-6v-6H9v6H3z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M12 8v8M8 12h8"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="m10 8 6 4-6 4z"/></svg><span class="ph-me">E</span></div>
 <div class="ph-home"></div>
 </div></div></div>
-<div class="col">
+<div class="col-right poster-text" style="width:892px;top:90px;height:900px">
 <p class="eyebrow in" style="--i:0">Social Media Advertisement</p>
 <h2 class="name in" style="--i:1">a fresh start.</h2>
 <div class="spec in" style="--i:2">
-<div class="row"><p class="k">Channel</p><p class="v">Instagram feed, @Effluent</p></div>
-<div class="row"><p class="k">The idea</p><p class="v">Effluent as part of a normal LA morning, with the skyline behind it.</p></div>
-<div class="row"><p class="k">Caption</p><p class="v">“Reclaimed water, reimagined for everyday life.”</p></div>
+<div class="row"><p class="k">Idea</p><p class="v">Use “a fresh start” to connect a familiar morning routine with a new way of thinking about LA’s water.</p></div>
+<div class="row"><p class="k">Channels</p><p class="v">Instagram, TikTok &amp; Facebook</p></div>
+<div class="row"><p class="k">Timing</p><p class="v">Start posting 5 weeks before the planned 2032 drinking-water rollout.</p></div>
 </div>
 </div>
 </section>
