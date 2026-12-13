@@ -80,19 +80,25 @@ section {
 @keyframes rise { from { opacity: 0; transform: translateY(18px); } }
 .in { animation: rise 0.7s cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--i) * 90ms + 250ms); }
 
-/* cover molecule: oxygen fades in, bonds draw out from it, hydrogens fade in at the ends */
+/* molecule: oxygen pops in with a ripple, bonds draw out and carry the hydrogens to their places */
 .atom { position: absolute; border-radius: 999px; display: flex; align-items: center; justify-content: center; box-sizing: border-box; }
 .atom p { margin: 0; text-align: center; }
-.atom-o { left: 98px; top: 8px; width: 104px; height: 104px; background: var(--navy); animation: fade-atom 0.6s ease-out 0.2s both; }
+.atom-o { left: 98px; top: 8px; width: 104px; height: 104px; background: var(--navy); z-index: 2; animation: atom-pop 0.75s cubic-bezier(.34,1.56,.64,1) 0.2s both; }
+.atom-o::after { content: ""; position: absolute; inset: 0; border-radius: 999px; border: 3px solid #2E5EA6; animation: atom-ripple 1.2s cubic-bezier(.2,.7,.3,1) 0.5s both; pointer-events: none; }
 .atom-o p { font-size: 44px; color: var(--cream); }
-.atom-h { width: 64px; height: 64px; top: 128px; background: var(--cream); border: 3px solid var(--navy); }
+.atom-h { width: 64px; height: 64px; top: 128px; background: var(--cream); border: 3px solid var(--navy); z-index: 1; }
 .atom-h p { font-size: 30px; color: var(--navy); }
-.atom-h1 { left: 32px; animation: fade-atom 0.5s ease-out 1.05s both; }
-.atom-h2 { left: 204px; animation: fade-atom 0.5s ease-out 1.05s both; }
+.atom-h1 { left: 32px; animation: ride-l 0.62s cubic-bezier(.45,0,.25,1) 0.6s both, h-settle 0.45s ease-out 1.22s both; }
+.atom-h2 { left: 204px; animation: ride-r 0.62s cubic-bezier(.45,0,.25,1) 0.72s both, h-settle 0.45s ease-out 1.34s both; }
 .bond { position: absolute; top: 108px; width: 132px; height: 3px; background: var(--navy); }
-.bond-l { left: 41px; transform: rotate(-49.3deg); animation: draw-l 0.6s cubic-bezier(.45,0,.25,1) 0.55s both; }
-.bond-r { left: 127px; transform: rotate(49.3deg); animation: draw-r 0.6s cubic-bezier(.45,0,.25,1) 0.55s both; }
+.bond-l { left: 41px; transform: rotate(-49.3deg); animation: draw-l 0.62s cubic-bezier(.45,0,.25,1) 0.6s both; }
+.bond-r { left: 127px; transform: rotate(49.3deg); animation: draw-r 0.62s cubic-bezier(.45,0,.25,1) 0.72s both; }
 @keyframes fade-atom { from { opacity: 0; } }
+@keyframes atom-pop { 0% { opacity: 0; transform: scale(0.2); } 45% { opacity: 1; } 100% { opacity: 1; transform: scale(1); } }
+@keyframes atom-ripple { 0% { opacity: 0.7; transform: scale(1); } 100% { opacity: 0; transform: scale(2.4); } }
+@keyframes ride-l { 0% { opacity: 0; transform: translate(86px, -100px) scale(0.7); } 25% { opacity: 1; } 100% { opacity: 1; transform: none; } }
+@keyframes ride-r { 0% { opacity: 0; transform: translate(-86px, -100px) scale(0.7); } 25% { opacity: 1; } 100% { opacity: 1; transform: none; } }
+@keyframes h-settle { 0% { scale: 1; } 40% { scale: 1.16; } 100% { scale: 1; } }
 @keyframes draw-l { from { transform: translate(43px, -50px) rotate(-49.3deg) scaleX(0); } }
 @keyframes draw-r { from { transform: translate(-43px, -50px) rotate(49.3deg) scaleX(0); } }
 
@@ -196,11 +202,11 @@ section {
 </div>
 <img id="video" src="deck/assets/49bc36c44359f179bee20265d60f3c52.jpg" alt="Still from the Effluent product video: the unfolded carton showing the front label, side panel and back panel" style="position:absolute; left:654px; top:312px; width:1138px; height:640px; object-fit:cover">
 <svg class="deco-fade" width="104" height="104" viewBox="0 0 104 104" aria-label="Play button" style="position:absolute; left:1171px; top:580px; width:104px; height:104px"><circle cx="52" cy="52" r="50" fill="#1B2B57"/><path d="M42 33 L74 52 L42 71 Z" fill="#F2EDE3"/></svg>
-<img src="deck/assets/b12f98cc0ae50dc39a54a7291fe72a9d.png" id="9067cd9c" data-crop="1 50% 100%" style="position:absolute; top:317.22px; left:128px; width:462.26px; height:613.78px">
+<img src="deck/assets/b12f98cc0ae50dc39a54a7291fe72a9d.png" id="9067cd9c" data-crop="1 50% 100%" style="position:absolute; top:317.22px; left:128px; width:462.26px; height:613.78px; clip-path:inset(3px 0 0 2px)">
 
 </section>
 
-<section id="productvideo" data-transition="fade" style="padding:0; background:#1B2B57">
+<section id="productvideo" data-transition="fade" style="padding:0; background:#F3F0EB linear-gradient(180deg, #F3F0EB 0%, #F0ECE5 70%, #DCD7CB 100%)">
 <video class="" data-autoplay="1" id="video" src="deck/assets/618d88b173d9d3454993e9967253cc10.mp4" poster="deck/assets/49bc36c44359f179bee20265d60f3c52.jpg" playsinline preload="auto" aria-label="Effluent product video: the carton unfolds to show the front label, side panel and back panel" style="position:absolute; left:0px; top:0px; width:1920px; height:1080px; object-fit:cover"></video>
 
 </section>
