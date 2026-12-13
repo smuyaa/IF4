@@ -21,10 +21,29 @@ a{color:inherit}
 .big-steps .step-t{font-size:36px;margin:6px 0 4px}
 .big-steps .step-d{font-size:27px;line-height:1.35}
 .big-facts{gap:0}
-.big-facts .fact{padding:36px 0;border-top:2px solid rgba(27,43,87,.18)}
-.big-facts .fact:last-child{border-bottom:2px solid rgba(27,43,87,.18)}
-.big-facts .fact-v{font-size:36px;line-height:1.3}
-.big-facts .k{font-size:22px}
+.big-facts .fact{padding:0;flex-direction:column;gap:18px}
+.big-facts .fact-icon{width:64px;height:64px;flex-basis:auto;border-radius:50%}
+.big-facts .fact-icon .xicon{width:30px;height:30px}
+.big-facts .fact-v{font-size:38px;line-height:1.15;font-weight:600;letter-spacing:-.01em;margin:2px 0 0}
+.big-facts .fact-sub{font-size:24px;line-height:1.4;color:#46526E;margin:8px 0 0}
+.big-facts .k{font-size:20px}
+.post-card{border-radius:18px;box-shadow:0 30px 60px -20px rgba(27,43,87,.28),0 2px 6px rgba(27,43,87,.08);background:#fff}
+.phone-wrap{filter:drop-shadow(0 40px 50px rgba(27,43,87,.28)) drop-shadow(0 4px 8px rgba(27,43,87,.12))}
+.ph-btn{position:absolute;width:5px;background:#2b2f38;border-radius:3px}
+.ph-body{position:absolute;inset:0;border-radius:68px;background:linear-gradient(145deg,#3a3f4a,#16181d 55%,#2a2e36);padding:13px;box-sizing:border-box}
+.ph-screen{position:relative;width:100%;height:100%;border-radius:56px;overflow:hidden;background:#fff;font-family:-apple-system,'Helvetica Neue',Arial,sans-serif;color:#111}
+.ph-status{height:54px;display:flex;align-items:center;justify-content:space-between;padding:6px 34px 0 40px;box-sizing:border-box;font-size:16px;font-weight:600}
+.ph-island{position:absolute;left:50%;top:12px;width:118px;height:34px;margin-left:-59px;border-radius:20px;background:#000}
+.ph-icons{display:flex;gap:6px;align-items:center}.ph-icons svg{fill:currentColor}
+.ph-head{height:46px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;border-bottom:1px solid #eee}
+.ph-head div{text-align:center;line-height:1.15}.ph-head b{display:block;font-size:11px;color:#888;letter-spacing:.06em;font-weight:600}.ph-head span{font-size:15px;font-weight:700}.ph-head i{width:20px}
+.ph-post{display:block;width:100%;height:auto}
+.ph-next{display:flex;gap:10px;align-items:center;padding:12px 14px;border-top:1px solid #f0f0f0}
+.ph-next b{display:block;font-size:13px}.ph-next span{font-size:11px;color:#888}
+.ph-av,.ph-me{width:30px;height:30px;border-radius:50%;background:#1B2B57;color:#fff;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.ph-tabs{position:absolute;left:0;right:0;bottom:0;height:78px;background:#fff;border-top:1px solid #eee;display:flex;justify-content:space-around;align-items:flex-start;padding-top:14px;box-sizing:border-box}
+.ph-tabs svg{width:24px;height:24px;fill:#111}.ph-tabs svg[fill=none]{fill:none;stroke:#111}.ph-me{width:24px;height:24px;font-size:11px}
+.ph-home{position:absolute;left:50%;bottom:8px;width:134px;height:5px;margin-left:-67px;border-radius:3px;background:#111}
 .rule-draw{transform-origin:0 50%;animation:rule-draw .9s cubic-bezier(.45,0,.2,1) .15s both}
 @keyframes rule-draw{from{transform:scaleX(0)}}
 .xicon{display:block;width:34px;height:34px;color:#2E5EA6}
@@ -202,7 +221,7 @@ section {
 <p class="k" style="margin:0">Sophia,Edie,Isabel,Lana,Aditya</p>
 </div>
 </div>
-<img src="deck/assets/e063be11c4fdb81bbc95807a36afeac6.png" id="bc955f05" style="position:absolute; top:0; left:0; width:1082.29px; height:1082.29px">
+<img src="deck/assets/cover-hq.jpg" id="bc955f05" style="position:absolute; top:0; left:0; width:1082.29px; height:1082.29px">
 
 </section>
 
@@ -279,11 +298,25 @@ section {
 </section>
 
 <section id="social1" data-transition="fade">
-<div class="col enter-left">
-<p class="eyebrow in" style="--i:0">Social ad 01 — Post</p>
-<h2 class="name in" style="--i:1">The first post</h2>
+<div class="phone-wrap enter-left" style="position:absolute;left:150px;top:74px;width:448px;height:920px;scale:1.4;transform-origin:0 0">
+<div class="ph-btn" style="left:-4px;top:170px;height:34px"></div><div class="ph-btn" style="left:-4px;top:230px;height:64px"></div><div class="ph-btn" style="left:-4px;top:306px;height:64px"></div><div class="ph-btn" style="right:-4px;top:250px;height:100px"></div>
+<div class="ph-body"><div class="ph-screen">
+<div class="ph-status"><span>9:41</span><span class="ph-island"></span><span class="ph-icons"><svg width="18" height="11" viewBox="0 0 18 11"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="5" y="5" width="3" height="6" rx="1"/><rect x="10" y="2.5" width="3" height="8.5" rx="1"/><rect x="15" y="0" width="3" height="11" rx="1"/></svg><svg width="16" height="11" viewBox="0 0 16 11"><path d="M8 2.2c2.3 0 4.4.9 6 2.4l1.2-1.3A10.3 10.3 0 0 0 8 .4 10.3 10.3 0 0 0 .8 3.3L2 4.6a8.5 8.5 0 0 1 6-2.4zm0 3.6c1.3 0 2.5.5 3.4 1.3l1.2-1.3A6.6 6.6 0 0 0 8 4 6.6 6.6 0 0 0 3.4 5.8l1.2 1.3c.9-.8 2.1-1.3 3.4-1.3zM8 9.4l1.7-1.8a2.5 2.5 0 0 0-3.4 0z"/></svg><svg width="26" height="12" viewBox="0 0 26 12"><rect x=".5" y=".5" width="22" height="11" rx="3" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="19" height="8" rx="1.8"/><rect x="23.5" y="4" width="1.8" height="4" rx=".8" opacity=".4"/></svg></span></div>
+<div class="ph-head"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12.5 4 6.5 10l6 6"/></svg><div><b>EFFLUENT</b><span>Posts</span></div><i></i></div>
+<img class="ph-post" src="deck/assets/social1-post.png" alt="Instagram post mockup for Effluent: a hand holding the carton over the LA skyline, with the line a fresh start">
+<div class="ph-next"><span class="ph-av">E</span><div><b>Effluent</b><span>Los Angeles, CA</span></div></div>
+<div class="ph-tabs"><svg viewBox="0 0 24 24"><path d="M3 11 12 3l9 8v10h-6v-6H9v6H3z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M12 8v8M8 12h8"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="m10 8 6 4-6 4z"/></svg><span class="ph-me">E</span></div>
+<div class="ph-home"></div>
+</div></div></div>
+<div class="col">
+<p class="eyebrow in" style="--i:0">Social Media Advertisement</p>
+<h2 class="name in" style="--i:1">a fresh start.</h2>
+<div class="spec in" style="--i:2">
+<div class="row"><p class="k">Channel</p><p class="v">Instagram feed, @Effluent</p></div>
+<div class="row"><p class="k">The idea</p><p class="v">Effluent as part of a normal LA morning, with the skyline behind it.</p></div>
+<div class="row"><p class="k">Caption</p><p class="v">“Reclaimed water, reimagined for everyday life.”</p></div>
 </div>
-
+</div>
 </section>
 
 <section id="fountain1" data-transition="magic">
@@ -307,9 +340,9 @@ section {
 </div>
 <div class="rule-draw" style="position:absolute;left:128px;top:226px;width:1664px;height:2px;background:#1B2B57"></div>
 <img class="enter-zoom" src="deck/assets/ea094825-natural.jpg" alt="The Effluent fountain kiosk in Grand Park with an Effluent educator talking to visitors" style="position:absolute;left:128px;top:308px;width:1152px;height:648px;object-fit:cover;object-position:50% 45%;border-radius:20px">
-<div class="facts big-facts" style="position:absolute;left:1336px;top:308px;width:456px;height:648px;justify-content:center;margin:0">
+<div class="facts big-facts" style="position:absolute;left:1336px;top:308px;width:456px;height:648px;justify-content:center;gap:88px;margin:0">
 <div class="fact fragment"><div class="fact-icon"><span class="xicon"><svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span></div><div><p class="k" style="margin:0 0 6px">When</p><p class="fact-v">Summer 2032</p></div></div>
-<div class="fact fragment"><div class="fact-icon"><span class="xicon"><svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg></span></div><div><p class="k" style="margin:0 0 6px">Where</p><p class="fact-v">Will Memorial Fountain, Gloria Molina Grand Park, downtown LA</p></div></div>
+<div class="fact fragment"><div class="fact-icon"><span class="xicon"><svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg></span></div><div><p class="k" style="margin:0 0 6px">Where</p><p class="fact-v">Will Memorial Fountain</p><p class="fact-sub">Gloria Molina Grand Park, downtown LA</p></div></div>
 </div>
 </section>
 
@@ -355,6 +388,7 @@ slides.forEach(sec=>{sec.style.display='block';sec.style.visibility='hidden';
   const inner=sec.firstChild, ir=inner.getBoundingClientRect(), k=ir.width/1920;
   [...inner.querySelectorAll('img,video,svg.wv,svg')].forEach(el=>{
     if(el.closest('svg')!==el&&el.tagName.toLowerCase()==='svg'&&el.parentElement.closest('svg'))return;
+    if(el.closest('.phone-wrap'))return;
     const r=el.getBoundingClientRect(),x=(r.left-ir.left)/k,y=(r.top-ir.top)/k,w=r.width/k,h=r.height/k,t=3;
     const L=x<=t,R=x+w>=1920-t,T=y<=t,B=y+h>=1080-t;
     if(!(L||R||T||B))return;
