@@ -31,8 +31,8 @@
     "marisol",
     "theo",
     "poster",
-    "social2",
     "social1",
+    "social2",
     "fountain1",
     "fountain2",
     "thanks"
@@ -47,7 +47,7 @@
       "start": "marisol"
     },
     "s3": {
-      "description": "Print poster and two social media ads",
+      "description": "Print poster, the Instagram post and the After the First Sip video",
       "start": "poster"
     },
     "s4": {
