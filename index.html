@@ -25,6 +25,7 @@ a{color:inherit}
 .big-facts .fact-sub{font-size:24px;line-height:1.4;color:#46526E;margin:8px 0 0}
 .big-facts .k{font-size:20px}
 .post-card{border-radius:18px;box-shadow:0 30px 60px -20px rgba(27,43,87,.28),0 2px 6px rgba(27,43,87,.08);background:#fff}
+.phone-916 .ph-island{top:10px}
 .phone-wrap{filter:drop-shadow(0 40px 50px rgba(27,43,87,.28)) drop-shadow(0 4px 8px rgba(27,43,87,.12))}
 .ph-btn{position:absolute;width:5px;background:#2b2f38;border-radius:3px}
 .ph-body{position:absolute;inset:0;border-radius:68px;background:linear-gradient(145deg,#3a3f4a,#16181d 55%,#2a2e36);padding:13px;box-sizing:border-box}
@@ -63,6 +64,29 @@ a{color:inherit}
 .ph-comment>div>span{display:block;font-size:11px;color:#888;margin-top:3px}
 .ph-comment svg{margin-top:4px;flex:none}
 #f360{transform-origin:0 0;transition:transform .9s cubic-bezier(.4,0,.2,1);will-change:transform;backface-visibility:hidden;transform:translateZ(0)}
+.ph-reel{background:#000;color:#fff}
+.reel-frame{position:absolute;left:0;right:0;top:0;bottom:86px;overflow:hidden}
+.reel-img{width:100%;height:100%;object-fit:cover;display:block}
+.reel-tabs{position:absolute;left:0;right:0;bottom:0;height:86px;display:flex;justify-content:space-around;align-items:flex-start;padding-top:16px;box-sizing:border-box;background:#000;z-index:2}
+.reel-tabs svg{width:24px;height:24px;fill:none;stroke:#fff;stroke-width:1.9;stroke-linejoin:round}.reel-tabs svg.on{fill:#fff}.reel-tabs svg.on path{fill:#000;stroke:#000}
+.reel-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.reel-placeholder{background:linear-gradient(160deg,#2E5EA6 0%,#1B2B57 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
+.reel-mark{margin:0;font:700 40px/1 'DM Sans',sans-serif;color:#F2EDE3}
+.reel-soon{margin:0;font:500 13px/1 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:rgba(242,237,227,.7)}
+.reel-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35) 0,rgba(0,0,0,0) 22%,rgba(0,0,0,0) 62%,rgba(0,0,0,.6) 100%)}
+.reel-status{position:relative;z-index:2;color:#fff;background:transparent;text-shadow:0 1px 2px rgba(0,0,0,.3)}.reel-status .ph-island{background:#000}
+.reel-top{position:absolute;top:58px;left:18px;font-size:19px;z-index:2;text-shadow:0 1px 3px rgba(0,0,0,.4)}
+.reel-side{position:absolute;z-index:2;right:12px;bottom:200px;display:flex;flex-direction:column;gap:20px;align-items:center;font-size:12px;font-weight:600}
+.reel-side span{display:flex;flex-direction:column;align-items:center;gap:4px}
+.reel-side svg{width:30px;height:30px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linejoin:round}
+.reel-cap{position:absolute;z-index:2;left:16px;right:70px;bottom:102px;font-size:14px;line-height:1.35}
+.reel-cap p{margin:0 0 8px;display:flex;align-items:center;gap:8px}
+.reel-cap .ph-av{width:30px;height:30px;font-size:13px;border:1.5px solid #fff}
+.reel-cap i{font-style:normal;border:1px solid rgba(255,255,255,.8);border-radius:8px;padding:3px 10px;font-size:12px}
+.reel-bar{position:absolute;z-index:2;left:0;right:0;bottom:86px;height:2px;background:rgba(255,255,255,.3)}.reel-bar i{display:block;width:28%;height:100%;background:#fff}
+.vid-full{position:absolute;z-index:20;background:#1B2B57;overflow:hidden;box-shadow:0 30px 60px -20px rgba(27,43,87,.35)}
+.vid-full video{width:100%;height:100%;object-fit:contain;background:#000;display:block}
+.vid-full .soon{position:absolute;left:50%;bottom:48px;transform:translateX(-50%);color:#fff;font:500 22px/1 'JetBrains Mono',monospace;letter-spacing:.12em;text-transform:uppercase;background:rgba(0,0,0,.45);padding:12px 20px;border-radius:999px}
 .rule-draw{transform-origin:0 50%;animation:rule-draw .9s cubic-bezier(.45,0,.2,1) .15s both}
 @keyframes rule-draw{from{transform:scaleX(0)}}
 .xicon{display:block;width:34px;height:34px;color:#2E5EA6}
@@ -311,13 +335,7 @@ section {
 </div>
 </section>
 
-<section id="social2" data-transition="fade">
-<div class="col enter-drop">
-<p class="eyebrow in" style="--i:0">Social ad 02 — Video</p>
-<h2 class="name in" style="--i:1">The video</h2>
-</div>
 
-</section>
 
 <section id="social1" data-transition="fade">
 <div class="phone-wrap phone-rise" style="position:absolute;left:160px;top:50px;width:448px;height:920px;scale:1.36;transform-origin:0 0">
@@ -340,7 +358,33 @@ section {
 </div>
 </div>
 </section>
-
+<section id="social2" data-transition="fade">
+<div class="phone-wrap phone-rise" style="position:absolute;left:236px;top:60px;width:448px;height:920px;scale:1.04;transform-origin:0 0">
+<div class="ph-btn" style="left:-4px;top:170px;height:34px"></div><div class="ph-btn" style="left:-4px;top:230px;height:64px"></div><div class="ph-btn" style="left:-4px;top:306px;height:64px"></div><div class="ph-btn" style="right:-4px;top:250px;height:100px"></div>
+<div class="ph-body"><div class="ph-screen ph-reel">
+<div class="reel-frame" id="reelFrame"><img src="deck/assets/after-the-first-sip-still.jpg" alt="After the First Sip: an Angeleno at a café holding Effluent" class="reel-img"><div class="reel-shade"></div></div>
+<div class="ph-status reel-status"><span>9:41</span><span class="ph-island"></span><span class="ph-icons"><svg width="18" height="11" viewBox="0 0 18 11"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="5" y="5" width="3" height="6" rx="1"/><rect x="10" y="2.5" width="3" height="8.5" rx="1"/><rect x="15" y="0" width="3" height="11" rx="1"/></svg><svg width="16" height="11" viewBox="0 0 16 11"><path d="M8 2.2c2.3 0 4.4.9 6 2.4l1.2-1.3A10.3 10.3 0 0 0 8 .4 10.3 10.3 0 0 0 .8 3.3L2 4.6a8.5 8.5 0 0 1 6-2.4zm0 3.6c1.3 0 2.5.5 3.4 1.3l1.2-1.3A6.6 6.6 0 0 0 8 4 6.6 6.6 0 0 0 3.4 5.8l1.2 1.3c.9-.8 2.1-1.3 3.4-1.3zM8 9.4l1.7-1.8a2.5 2.5 0 0 0-3.4 0z"/></svg><svg width="26" height="12" viewBox="0 0 26 12"><rect x=".5" y=".5" width="22" height="11" rx="3" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="19" height="8" rx="1.8"/><rect x="23.5" y="4" width="1.8" height="4" rx=".8" opacity=".4"/></svg></span></div>
+<div class="reel-top"><b>Reels</b></div>
+<div class="reel-side">
+<span><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6c-2.5 4.5-9.5 9-9.5 9z"/></svg>12.4K</span>
+<span><svg viewBox="0 0 24 24"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z"/></svg>486</span>
+<span><svg viewBox="0 0 24 24"><path d="M21 3 3 10.5l7 2.5 2.5 7z"/></svg>1.1K</span>
+</div>
+<div class="reel-cap"><p><span class="ph-av">E</span><b>Effluent</b><i>Follow</i></p><p>Four Angelenos try Effluent 💧 #JustH2O</p></div>
+<div class="reel-bar"><i></i></div>
+<div class="reel-tabs"><svg viewBox="0 0 24 24"><path d="M3 11 12 3l9 8v10h-6v-6H9v6H3z"/></svg><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M12 8v8M8 12h8"/></svg><svg viewBox="0 0 24 24" class="on"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="m10 8 6 4-6 4z"/></svg><span class="ph-av" style="width:24px;height:24px;font-size:11px">E</span></div>
+<div class="ph-home" style="background:#fff;z-index:3"></div>
+</div></div></div>
+<div class="col-right poster-text" style="width:892px;top:90px;height:900px">
+<p class="eyebrow in" style="--i:0">Social Media Advertisement</p>
+<h2 class="name in" style="--i:1">After the First Sip</h2>
+<div class="spec in" style="--i:2">
+<div class="row"><p class="k">Idea</p><p class="v">Four Angelenos try Effluent and share their honest reactions. Published lab results show that Effluent’s water is just H₂O, but with a story worth telling.</p></div>
+<div class="row"><p class="k">Channels</p><p class="v">Instagram, TikTok &amp; Facebook</p></div>
+<div class="row"><p class="k">Timing</p><p class="v">Start posting 5 weeks before the planned 2032 drinking-water rollout.</p></div>
+</div>
+</div>
+</section>
 <section id="fountain1" data-transition="magic">
 <div style="position:absolute;left:128px;bottom:870px;width:1664px;display:flex;justify-content:space-between;align-items:flex-end">
 <h2 class="heading in" style="--i:0;font-size:65px;line-height:1">The Fountain Taste Test</h2>
@@ -458,6 +502,20 @@ function fountainStep(n,fwd){if(!F.v)return;const st=n>0?F.steps[n-1]:null;
   const go=()=>fPlayTo(st.t,Math.max(0.3,(st.t-F.v.currentTime)/1.8),()=>fZoom(st,0.8,'cubic-bezier(.2,.75,.25,1)'));   // every step's turn takes the same 1.8 s
   if(n>1){fZoom(F.mid,0.45);setTimeout(go,470);}else go();}
 function fountainLeave(){if(F.v){cancelAnimationFrame(F.raf);F.v.pause();F.target=null;}}
+
+// social video slide: forward once opens the phone's video full screen and plays it; forward again moves on
+const REEL_VIDEO='deck/assets/after-the-first-sip.mp4';   // put the finished video's path here, e.g. 'deck/assets/taste-test.mp4'
+let reelOpen=null;
+function reelOpenFull(){const sc=document.getElementById('reelFrame');const r=rect(sc);const W=stage.offsetWidth,H=stage.offsetHeight;
+  const h=H-24,w=h*9/16,x=(W-w)/2,y=12;   // the finished video is a standard 9:16 vertical clip   // the vertical video fills the height; the cream slide shows either side
+  const d=document.createElement('div');d.className='vid-full';
+  d.innerHTML=REEL_VIDEO?`<video src="${REEL_VIDEO}" playsinline></video>`:`<div class="reel-placeholder" style="width:100%;height:100%"><p class="reel-mark" style="font-size:72px">Effluent</p><p class="reel-soon" style="font-size:22px">Video coming soon</p></div>`;
+  Object.assign(d.style,{left:x+'px',top:y+'px',width:w+'px',height:h+'px',borderRadius:'36px'});stage.appendChild(d);reelOpen=d;
+  d.animate([{left:r.x+'px',top:r.y+'px',width:r.w+'px',height:r.h+'px',borderRadius:'0px'},{left:x+'px',top:y+'px',width:w+'px',height:h+'px',borderRadius:'36px'}],{duration:850,easing:'cubic-bezier(.65,0,.25,1)'});
+  const inner=slides[cur].firstChild;d._fade=inner.animate([{opacity:1},{opacity:0}],{duration:500,easing:'ease',fill:'forwards'});   // only cream shows around the video
+  const v=d.querySelector('video');if(v)setTimeout(()=>v.play().catch(()=>{v.muted=true;v.play();}),500);}
+function reelClose(back){if(!reelOpen)return;const d=reelOpen;reelOpen=null;const v=d.querySelector('video');if(v)v.pause();if(d._fade){const f=d._fade;if(back)f.cancel();else setTimeout(()=>f.cancel(),1100);}
+  d.animate([{opacity:1},{opacity:0}],{duration:450,easing:'ease',fill:'forwards'});setTimeout(()=>d.remove(),480);}
 function setFrags(i,n){frags(i).forEach((f,k)=>{f.classList.toggle('visible',k<n);f.classList.toggle('current-fragment',k===n-1);});}
 function media(i,play){if(slides[i].id==='fountain1'){play?fountainEnter(frag):fountainLeave();}slides[i].querySelectorAll('video[data-autoplay]').forEach(v=>{if(play){v.currentTime=0;v.play().catch(()=>{v.muted=true;v.play();});}else v.pause();});}
 function finishAll(){running.forEach(a=>{try{a.finish();}catch(e){}});running=[];}
@@ -541,8 +599,8 @@ function waveTo(old,n,i,dir){
   Promise.all(anims.map(a=>a.finished.catch(()=>{}))).then(()=>{ov.remove();busy=false;});
   history.replaceState(null,'','#'+(i+1));
 }
-function next(){if(busy)return;const f=frags(cur);if(frag<f.length){frag++;setFrags(cur,frag);if(slides[cur].id==='fountain1')fountainStep(frag,true);}else show(cur+1,1);}
-function prev(){if(busy)return;if(frag>0){frag--;setFrags(cur,frag);if(slides[cur].id==='fountain1')fountainStep(frag,false);}else show(cur-1,-1);}
+function next(){if(busy)return;if(slides[cur].id==='social2'&&!reelOpen&&frag>=frags(cur).length){reelOpenFull();return;}if(reelOpen){reelClose();}const f=frags(cur);if(frag<f.length){frag++;setFrags(cur,frag);if(slides[cur].id==='fountain1')fountainStep(frag,true);}else show(cur+1,1);}
+function prev(){if(busy)return;if(reelOpen){reelClose(true);return;}if(frag>0){frag--;setFrags(cur,frag);if(slides[cur].id==='fountain1')fountainStep(frag,false);}else show(cur-1,-1);}
 function goFs(){if(!document.fullscreenElement&&document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(()=>{});}
 function toggleFs(){document.fullscreenElement?document.exitFullscreen():goFs();}
 let armed=2;   // 2: photo only, next press goes full screen · 1: still photo only, next press brings the title in · 0: presenting
